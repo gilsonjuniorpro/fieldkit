@@ -3,6 +3,7 @@ package com.fieldkit.di
 import android.content.Context
 import androidx.room.Room
 import com.fieldkit.data.local.FieldKitDatabase
+import com.fieldkit.data.local.dao.ChecklistDao
 import com.fieldkit.data.local.dao.InspectionDao
 import dagger.Module
 import dagger.Provides
@@ -30,5 +31,10 @@ object DatabaseModule {
     @Provides
     fun provideInspectionDao(database: FieldKitDatabase): InspectionDao {
         return database.inspectionDao()
+    }
+
+    @Provides
+    fun provideChecklistDao(database: FieldKitDatabase): ChecklistDao {
+        return database.checklistDao()
     }
 }

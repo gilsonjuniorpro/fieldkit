@@ -3,15 +3,23 @@ package com.fieldkit.data.local
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import com.fieldkit.data.local.dao.ChecklistDao
 import com.fieldkit.data.local.dao.InspectionDao
+import com.fieldkit.data.local.entity.ChecklistItemEntity
 import com.fieldkit.data.local.entity.InspectionEntity
+import com.fieldkit.data.local.entity.InspectionSectionEntity
 
 @Database(
-    entities = [InspectionEntity::class],
-    version = 1,
+    entities = [
+        InspectionEntity::class,
+        InspectionSectionEntity::class,
+        ChecklistItemEntity::class
+    ],
+    version = 2,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
 abstract class FieldKitDatabase : RoomDatabase() {
     abstract fun inspectionDao(): InspectionDao
+    abstract fun checklistDao(): ChecklistDao
 }
