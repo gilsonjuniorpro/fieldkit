@@ -8,4 +8,7 @@ sealed class Screen(val route: String) {
     object Checklist : Screen("checklist/{inspectionId}") {
         fun createRoute(inspectionId: String) = "checklist/$inspectionId"
     }
+    object Evidences : Screen("evidences/{inspectionId}") {
+        fun createRoute(inspectionId: String) = "evidences/$inspectionId"
+    }
 }

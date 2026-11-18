@@ -10,6 +10,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.fieldkit.ui.checklist.ChecklistScreen
 import com.fieldkit.ui.checklist.ChecklistViewModel
+import com.fieldkit.ui.evidence.EvidenceListScreen
+import com.fieldkit.ui.evidence.EvidenceListViewModel
 import com.fieldkit.ui.inspection.detail.InspectionDetailScreen
 import com.fieldkit.ui.inspection.detail.InspectionDetailViewModel
 import com.fieldkit.ui.inspection.list.InspectionListScreen
@@ -48,6 +50,9 @@ fun FieldKitNavGraph(
                 },
                 onOpenChecklist = {
                     navController.navigate(Screen.Checklist.createRoute(inspectionId))
+                },
+                onOpenEvidences = {
+                    navController.navigate(Screen.Evidences.createRoute(inspectionId))
                 }
             )
         }
@@ -60,6 +65,21 @@ fun FieldKitNavGraph(
         ) {
             val viewModel: ChecklistViewModel = hiltViewModel()
             ChecklistScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(
+            route = Screen.Evidences.route,
+            arguments = listOf(
+                navArgument("inspectionId") { type = NavType.StringType }
+            )
+        ) {
+            val viewModel: EvidenceListViewModel = hiltViewModel()
+            EvidenceListScreen(
                 viewModel = viewModel,
                 onBackClick = {
                     navController.popBackStack()
