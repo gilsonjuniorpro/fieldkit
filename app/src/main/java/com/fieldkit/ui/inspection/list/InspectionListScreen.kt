@@ -15,9 +15,8 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -25,6 +24,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -42,13 +42,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.fieldkit.domain.model.Inspection
 import com.fieldkit.domain.model.InspectionStatus
-import com.fieldkit.domain.model.InspectionType
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun InspectionListScreen(
     viewModel: InspectionListViewModel,
-    onInspectionClick: (String) -> Unit
+    onInspectionClick: (String) -> Unit,
+    onOpenSyncCenter: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -56,6 +56,15 @@ fun InspectionListScreen(
         topBar = {
             TopAppBar(
                 title = { Text("FieldKit — Vistorias de Campo") },
+                actions = {
+                    IconButton(onClick = onOpenSyncCenter) {
+                        Icon(
+                            imageVector = Icons.Default.Refresh,
+                            contentDescription = "Central de Sincronização",
+                            tint = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    }
+                },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer
