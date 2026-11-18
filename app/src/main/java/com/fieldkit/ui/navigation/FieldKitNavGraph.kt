@@ -18,6 +18,8 @@ import com.fieldkit.ui.inspection.list.InspectionListScreen
 import com.fieldkit.ui.inspection.list.InspectionListViewModel
 import com.fieldkit.ui.signature.SignatureScreen
 import com.fieldkit.ui.signature.SignatureViewModel
+import com.fieldkit.ui.sync.SyncCenterScreen
+import com.fieldkit.ui.sync.SyncCenterViewModel
 
 @Composable
 fun FieldKitNavGraph(
@@ -33,6 +35,9 @@ fun FieldKitNavGraph(
                 viewModel = viewModel,
                 onInspectionClick = { inspectionId ->
                     navController.navigate(Screen.InspectionDetail.createRoute(inspectionId))
+                },
+                onOpenSyncCenter = {
+                    navController.navigate(Screen.SyncCenter.route)
                 }
             )
         }
@@ -100,6 +105,16 @@ fun FieldKitNavGraph(
         ) {
             val viewModel: SignatureViewModel = hiltViewModel()
             SignatureScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(Screen.SyncCenter.route) {
+            val viewModel: SyncCenterViewModel = hiltViewModel()
+            SyncCenterScreen(
                 viewModel = viewModel,
                 onBackClick = {
                     navController.popBackStack()
