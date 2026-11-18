@@ -1,6 +1,8 @@
 package com.fieldkit.di
 
+import com.fieldkit.data.repository.ChecklistRepositoryImpl
 import com.fieldkit.data.repository.InspectionRepositoryImpl
+import com.fieldkit.domain.repository.ChecklistRepository
 import com.fieldkit.domain.repository.InspectionRepository
 import dagger.Binds
 import dagger.Module
@@ -17,4 +19,10 @@ abstract class RepositoryModule {
     abstract fun bindInspectionRepository(
         impl: InspectionRepositoryImpl
     ): InspectionRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindChecklistRepository(
+        impl: ChecklistRepositoryImpl
+    ): ChecklistRepository
 }

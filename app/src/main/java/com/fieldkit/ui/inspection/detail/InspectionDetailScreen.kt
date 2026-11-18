@@ -15,7 +15,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Warning
+import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Divider
@@ -41,7 +43,8 @@ import com.fieldkit.ui.inspection.list.StatusBadge
 @Composable
 fun InspectionDetailScreen(
     viewModel: InspectionDetailViewModel,
-    onBackClick: () -> Unit
+    onBackClick: () -> Unit,
+    onOpenChecklist: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -122,6 +125,17 @@ fun InspectionDetailScreen(
                                         text = "Data Agendada: ${inspection.scheduledDate}",
                                         style = MaterialTheme.typography.bodyMedium
                                     )
+
+                                    Spacer(modifier = Modifier.height(12.dp))
+
+                                    Button(
+                                        onClick = onOpenChecklist,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Icon(Icons.Default.Edit, contentDescription = null)
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text("Preencher Checklist")
+                                    }
 
                                     if (inspection.notes.isNotBlank()) {
                                         Spacer(modifier = Modifier.height(8.dp))
