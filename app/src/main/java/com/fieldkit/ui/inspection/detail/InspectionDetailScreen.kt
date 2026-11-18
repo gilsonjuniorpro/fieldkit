@@ -16,6 +16,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Edit
+import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -25,6 +26,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -44,7 +46,8 @@ import com.fieldkit.ui.inspection.list.StatusBadge
 fun InspectionDetailScreen(
     viewModel: InspectionDetailViewModel,
     onBackClick: () -> Unit,
-    onOpenChecklist: () -> Unit = {}
+    onOpenChecklist: () -> Unit = {},
+    onOpenEvidences: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -135,6 +138,17 @@ fun InspectionDetailScreen(
                                         Icon(Icons.Default.Edit, contentDescription = null)
                                         Spacer(modifier = Modifier.width(8.dp))
                                         Text("Preencher Checklist")
+                                    }
+
+                                    Spacer(modifier = Modifier.height(8.dp))
+
+                                    OutlinedButton(
+                                        onClick = onOpenEvidences,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Icon(Icons.Default.Info, contentDescription = null)
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text("Ver Evidências Fotográficas")
                                     }
 
                                     if (inspection.notes.isNotBlank()) {
