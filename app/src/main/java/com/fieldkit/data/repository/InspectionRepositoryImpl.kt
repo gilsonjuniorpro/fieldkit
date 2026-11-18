@@ -51,6 +51,7 @@ class InspectionRepositoryImpl @Inject constructor(
                     type = InspectionType.ENTRADA,
                     status = InspectionStatus.EM_ANDAMENTO,
                     scheduledDate = "24/02/2026",
+                    templateVersion = 1,
                     rooms = listOf(
                         InspectionRoom(id = "r1", name = "Sala de Estar", totalItems = 5, completedItems = 3, hasIssues = false),
                         InspectionRoom(id = "r2", name = "Cozinha", totalItems = 8, completedItems = 4, hasIssues = true),
@@ -67,6 +68,7 @@ class InspectionRepositoryImpl @Inject constructor(
                     type = InspectionType.SAIDA,
                     status = InspectionStatus.PENDENTE,
                     scheduledDate = "25/02/2026",
+                    templateVersion = 1,
                     rooms = listOf(
                         InspectionRoom(id = "r5", name = "Garagem", totalItems = 3, completedItems = 0, hasIssues = false),
                         InspectionRoom(id = "r6", name = "Varanda Gourmet", totalItems = 5, completedItems = 0, hasIssues = false),
@@ -82,6 +84,7 @@ class InspectionRepositoryImpl @Inject constructor(
                     type = InspectionType.ENTRADA,
                     status = InspectionStatus.CONCLUIDA,
                     scheduledDate = "20/02/2026",
+                    templateVersion = 1,
                     rooms = listOf(
                         InspectionRoom(id = "r8", name = "Ambiente Integrado", totalItems = 10, completedItems = 10, hasIssues = false),
                         InspectionRoom(id = "r9", name = "Banheiro", totalItems = 5, completedItems = 5, hasIssues = false)

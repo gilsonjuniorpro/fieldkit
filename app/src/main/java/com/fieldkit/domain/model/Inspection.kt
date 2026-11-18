@@ -8,6 +8,7 @@ data class Inspection(
     val type: InspectionType,
     val status: InspectionStatus,
     val scheduledDate: String,
+    val templateVersion: Int = 1,
     val rooms: List<InspectionRoom> = emptyList(),
     val notes: String = "",
     val createdAt: Long = System.currentTimeMillis(),
