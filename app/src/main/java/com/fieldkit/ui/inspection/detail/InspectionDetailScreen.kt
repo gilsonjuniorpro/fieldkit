@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Warning
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -47,7 +48,8 @@ fun InspectionDetailScreen(
     viewModel: InspectionDetailViewModel,
     onBackClick: () -> Unit,
     onOpenChecklist: () -> Unit = {},
-    onOpenEvidences: () -> Unit = {}
+    onOpenEvidences: () -> Unit = {},
+    onOpenSignature: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -149,6 +151,17 @@ fun InspectionDetailScreen(
                                         Icon(Icons.Default.Info, contentDescription = null)
                                         Spacer(modifier = Modifier.width(8.dp))
                                         Text("Ver Evidências Fotográficas")
+                                    }
+
+                                    Spacer(modifier = Modifier.height(8.dp))
+
+                                    OutlinedButton(
+                                        onClick = onOpenSignature,
+                                        modifier = Modifier.fillMaxWidth()
+                                    ) {
+                                        Icon(Icons.Default.Person, contentDescription = null)
+                                        Spacer(modifier = Modifier.width(8.dp))
+                                        Text("Coletar Assinatura Digital")
                                     }
 
                                     if (inspection.notes.isNotBlank()) {
