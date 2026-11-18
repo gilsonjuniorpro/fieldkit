@@ -1,0 +1,34 @@
+package com.fieldkit.di
+
+import android.content.Context
+import androidx.room.Room
+import com.fieldkit.data.local.FieldKitDatabase
+import com.fieldkit.data.local.dao.InspectionDao
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import javax.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object DatabaseModule {
+
+    @Provides
+    @Singleton
+    fun provideFieldKitDatabase(
+        @ApplicationContext context: Context
+    ): FieldKitDatabase {
+        return Room.databaseBuilder(
+            context,
+            FieldKitDatabase::class.java,
+            "fieldkit_db"
+        ).fallbackToDestructiveMigration().build()
+    }
+
+    @Provides
+    fun provideInspectionDao(database: FieldKitDatabase): InspectionDao {
+        return database.inspectionDao()
+    }
+}

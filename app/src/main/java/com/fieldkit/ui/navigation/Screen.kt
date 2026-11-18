@@ -1,0 +1,8 @@
+package com.fieldkit.ui.navigation
+
+sealed class Screen(val route: String) {
+    object InspectionList : Screen("inspection_list")
+    object InspectionDetail : Screen("inspection_detail/{inspectionId}") {
+        fun createRoute(inspectionId: String) = "inspection_detail/$inspectionId"
+    }
+}
