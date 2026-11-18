@@ -1,6 +1,7 @@
 package com.fieldkit.data.local
 
 import androidx.room.TypeConverter
+import com.fieldkit.domain.model.ChecklistItemType
 import com.fieldkit.domain.model.InspectionRoom
 import com.fieldkit.domain.model.InspectionStatus
 import com.fieldkit.domain.model.InspectionType
@@ -26,6 +27,16 @@ class Converters {
         InspectionStatus.valueOf(value)
     } catch (e: Exception) {
         InspectionStatus.PENDENTE
+    }
+
+    @TypeConverter
+    fun fromChecklistItemType(type: ChecklistItemType): String = type.name
+
+    @TypeConverter
+    fun toChecklistItemType(value: String): ChecklistItemType = try {
+        ChecklistItemType.valueOf(value)
+    } catch (e: Exception) {
+        ChecklistItemType.TEXTO
     }
 
     @TypeConverter
