@@ -16,6 +16,8 @@ import com.fieldkit.ui.inspection.detail.InspectionDetailScreen
 import com.fieldkit.ui.inspection.detail.InspectionDetailViewModel
 import com.fieldkit.ui.inspection.list.InspectionListScreen
 import com.fieldkit.ui.inspection.list.InspectionListViewModel
+import com.fieldkit.ui.signature.SignatureScreen
+import com.fieldkit.ui.signature.SignatureViewModel
 
 @Composable
 fun FieldKitNavGraph(
@@ -53,6 +55,9 @@ fun FieldKitNavGraph(
                 },
                 onOpenEvidences = {
                     navController.navigate(Screen.Evidences.createRoute(inspectionId))
+                },
+                onOpenSignature = {
+                    navController.navigate(Screen.Signature.createRoute(inspectionId))
                 }
             )
         }
@@ -80,6 +85,21 @@ fun FieldKitNavGraph(
         ) {
             val viewModel: EvidenceListViewModel = hiltViewModel()
             EvidenceListScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(
+            route = Screen.Signature.route,
+            arguments = listOf(
+                navArgument("inspectionId") { type = NavType.StringType }
+            )
+        ) {
+            val viewModel: SignatureViewModel = hiltViewModel()
+            SignatureScreen(
                 viewModel = viewModel,
                 onBackClick = {
                     navController.popBackStack()

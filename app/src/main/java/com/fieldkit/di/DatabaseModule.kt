@@ -6,6 +6,7 @@ import com.fieldkit.data.local.FieldKitDatabase
 import com.fieldkit.data.local.dao.ChecklistDao
 import com.fieldkit.data.local.dao.EvidenceDao
 import com.fieldkit.data.local.dao.InspectionDao
+import com.fieldkit.data.local.dao.SignatureDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -42,5 +43,10 @@ object DatabaseModule {
     @Provides
     fun provideEvidenceDao(database: FieldKitDatabase): EvidenceDao {
         return database.evidenceDao()
+    }
+
+    @Provides
+    fun provideSignatureDao(database: FieldKitDatabase): SignatureDao {
+        return database.signatureDao()
     }
 }
