@@ -4,10 +4,12 @@ import com.fieldkit.data.repository.ChecklistRepositoryImpl
 import com.fieldkit.data.repository.EvidenceRepositoryImpl
 import com.fieldkit.data.repository.InspectionRepositoryImpl
 import com.fieldkit.data.repository.SignatureRepositoryImpl
+import com.fieldkit.data.repository.SyncRepositoryImpl
 import com.fieldkit.domain.repository.ChecklistRepository
 import com.fieldkit.domain.repository.EvidenceRepository
 import com.fieldkit.domain.repository.InspectionRepository
 import com.fieldkit.domain.repository.SignatureRepository
+import com.fieldkit.domain.repository.SyncRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -41,4 +43,10 @@ abstract class RepositoryModule {
     abstract fun bindSignatureRepository(
         impl: SignatureRepositoryImpl
     ): SignatureRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSyncRepository(
+        impl: SyncRepositoryImpl
+    ): SyncRepository
 }
