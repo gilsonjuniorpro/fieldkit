@@ -8,6 +8,7 @@ import com.fieldkit.data.repository.MeterReadingRepositoryImpl
 import com.fieldkit.data.repository.PhotoAnnotationRepositoryImpl
 import com.fieldkit.data.repository.SignatureRepositoryImpl
 import com.fieldkit.data.repository.SyncRepositoryImpl
+import com.fieldkit.data.repository.VoiceNoteRepositoryImpl
 import com.fieldkit.domain.repository.ChecklistRepository
 import com.fieldkit.domain.repository.EvidenceRepository
 import com.fieldkit.domain.repository.IncidentRepository
@@ -16,6 +17,7 @@ import com.fieldkit.domain.repository.MeterReadingRepository
 import com.fieldkit.domain.repository.PhotoAnnotationRepository
 import com.fieldkit.domain.repository.SignatureRepository
 import com.fieldkit.domain.repository.SyncRepository
+import com.fieldkit.domain.repository.VoiceNoteRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -73,4 +75,10 @@ abstract class RepositoryModule {
     abstract fun bindIncidentRepository(
         impl: IncidentRepositoryImpl
     ): IncidentRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindVoiceNoteRepository(
+        impl: VoiceNoteRepositoryImpl
+    ): VoiceNoteRepository
 }
