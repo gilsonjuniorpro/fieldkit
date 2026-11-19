@@ -3,6 +3,7 @@ package com.fieldkit.di
 import android.content.Context
 import androidx.room.Room
 import com.fieldkit.data.local.FieldKitDatabase
+import com.fieldkit.data.local.dao.AuditLogDao
 import com.fieldkit.data.local.dao.ChecklistDao
 import com.fieldkit.data.local.dao.EvidenceDao
 import com.fieldkit.data.local.dao.IncidentDao
@@ -90,5 +91,10 @@ object DatabaseModule {
     @Provides
     fun provideReportRevisionDao(database: FieldKitDatabase): ReportRevisionDao {
         return database.reportRevisionDao()
+    }
+
+    @Provides
+    fun provideAuditLogDao(database: FieldKitDatabase): AuditLogDao {
+        return database.auditLogDao()
     }
 }

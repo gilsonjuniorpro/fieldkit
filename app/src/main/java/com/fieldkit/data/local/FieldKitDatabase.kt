@@ -3,6 +3,7 @@ package com.fieldkit.data.local
 import androidx.room.Database
 import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
+import com.fieldkit.data.local.dao.AuditLogDao
 import com.fieldkit.data.local.dao.ChecklistDao
 import com.fieldkit.data.local.dao.EvidenceDao
 import com.fieldkit.data.local.dao.IncidentDao
@@ -14,6 +15,7 @@ import com.fieldkit.data.local.dao.ReportRevisionDao
 import com.fieldkit.data.local.dao.SignatureDao
 import com.fieldkit.data.local.dao.SyncOperationDao
 import com.fieldkit.data.local.dao.VoiceNoteDao
+import com.fieldkit.data.local.entity.AuditLogEntity
 import com.fieldkit.data.local.entity.ChecklistItemEntity
 import com.fieldkit.data.local.entity.EvidenceEntity
 import com.fieldkit.data.local.entity.IncidentEntity
@@ -40,9 +42,10 @@ import com.fieldkit.data.local.entity.VoiceNoteEntity
         IncidentEntity::class,
         VoiceNoteEntity::class,
         ReinspectionEntity::class,
-        ReportRevisionEntity::class
+        ReportRevisionEntity::class,
+        AuditLogEntity::class
     ],
-    version = 11,
+    version = 12,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -58,4 +61,5 @@ abstract class FieldKitDatabase : RoomDatabase() {
     abstract fun voiceNoteDao(): VoiceNoteDao
     abstract fun reinspectionDao(): ReinspectionDao
     abstract fun reportRevisionDao(): ReportRevisionDao
+    abstract fun auditLogDao(): AuditLogDao
 }
