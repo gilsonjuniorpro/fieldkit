@@ -6,205 +6,47 @@ When connectivity is restored, FieldKit automatically queues pending inspection 
 
 ---
 
-## 📱 Screenshots & UI Showcase (Telas do Aplicativo)
+## 📱 Screenshots & UI Showcase (Capturas do Pixel 10 Pro)
 
-FieldKit features a modern **Material 3** user interface designed for high performance and readability during field operations. Below is the visual layout overview of all application screens:
+Capturas reais geradas diretamente do aplicativo em execução no dispositivo **Pixel 10 Pro**:
 
 ### 1. Inspection List Screen (Lista de Vistorias)
-Filter, search, and manage pending, in-progress, and completed real estate inspections.
-```
-┌────────────────────────────────────────────────────────┐
-│  FieldKit — Vistorias de Campo                   [🔄]  │
-├────────────────────────────────────────────────────────┤
-│  🔍 Buscar por título, cliente ou endereço...         │
-│  [ Todas ]  [ Pendente ]  [ Em Andamento ]  [ Concluída]│
-├────────────────────────────────────────────────────────┤
-│  🏢 Vistoria Apto 101 — Entrada                        │
-│     Rua das Flores, 123 - Centro                       │
-│     Cliente: João Silva | Status: EM ANDAMENTO         │
-├────────────────────────────────────────────────────────┤
-│  🏠 Vistoria Casa Sobrado — Saída                      │
-│     Av. Paulista, 1000 - Bela Vista                    │
-│     Cliente: Maria Oliveira | Status: PENDENTE         │
-└────────────────────────────────────────────────────────┘
-```
+![Lista de Vistorias](docs/screenshots/01_inspection_list.png)
+- Busca reativa em tempo real por título, cliente ou endereço.
+- Filtros rápidos por estado de progresso (`Todas`, `Pendente`, `Em Andamento`, `Concluída`).
 
 ### 2. Inspection Detail Screen (Detalhes da Vistoria)
-Overview of property details, rooms status, and quick action shortcuts.
-```
-┌────────────────────────────────────────────────────────┐
-│  ← Detalhes da Vistoria                                │
-├────────────────────────────────────────────────────────┤
-│  Vistoria Apto 101 — Entrada                           │
-│  Endereço: Rua das Flores, 123 - Centro                │
-│  Cliente: João Silva                                   │
-│  Data Agendada: 01/01/2026                             │
-├────────────────────────────────────────────────────────┤
-│  [ 📝 Preencher Checklist ]                            │
-│  [ 📷 Ver Evidências Fotográficas ]                    │
-│  [ ✍️ Coletar Assinatura Digital ]                     │
-│  [ 📄 Gerar Relatório PDF Offline ]                    │
-├────────────────────────────────────────────────────────┤
-│  Cômodos da Vistoria:                                  │
-│  • Sala de Estar (5/5 itens concluídos)  [✓]           │
-│  • Cozinha (3/5 itens concluídos)       [⏳]           │
-└────────────────────────────────────────────────────────┘
-```
+![Detalhes da Vistoria](docs/screenshots/02_inspection_detail.png)
+- Visão geral dos dados do imóvel, cliente e tipo de vistoria (Entrada/Saída).
+- Atalhos diretos para preenchimento de checklist, galeria de fotos, assinatura digital e exportação em PDF.
+- Progresso individual por cômodo com indicador de ocorrências.
 
 ### 3. Room Checklist Screen (Checklist por Cômodo)
-Interactive checklist with conditional validation rules (requires photo on issue).
-```
-┌────────────────────────────────────────────────────────┐
-│  ← Checklist da Vistoria (Cozinha)           [Salvo ✓] │
-├────────────────────────────────────────────────────────┤
-│  Pintura das Paredes                                   │
-│  [ Em Bom Estado  ▼ ]                                  │
-│                                                        │
-│  Apresenta dano/ocorrência?  [ Switch: ON 🟢 ]          │
-│  ✏️ Descrição detalhada da ocorrência:                  │
-│  ┌──────────────────────────────────────────────────┐  │
-│  │ Infiltração próxima ao rodapé                    │  │
-│  └──────────────────────────────────────────────────┘  │
-│  ⚠️ Anexo de foto obrigatório para este dano           │
-└────────────────────────────────────────────────────────┘
-```
+![Checklist da Vistoria](docs/screenshots/03_checklist.png)
+- Preenchimento reativo de itens com persistência automática de rascunhos em segundo plano (`Salvo`).
+- Regras de validação condicional com chaveamento de avarias/danos.
 
 ### 4. Photo Evidence Gallery (Galeria de Evidências Fotográficas)
-Capture, view, categorize, and annotate photo evidence recorded during inspection.
-```
-┌────────────────────────────────────────────────────────┐
-│  ← Evidências Fotográficas                             │
-├────────────────────────────────────────────────────────┤
-│  [ ➕ Adicionar Foto Capturada ]                        │
-├────────────────────────────────────────────────────────┤
-│  📷 [Foto: Parede Cozinha]                             │
-│     Cômodo: Cozinha | Data: 10/03/2026                 │
-│     [ ✏️ Anotar / Desenhar ]   [ 🗑️ Excluir ]           │
-│                                                        │
-│  📷 [Foto: Azulejo Trincado]                           │
-│     Cômodo: Banheiro | Data: 10/03/2026                │
-│     [ ✏️ Anotar / Desenhar ]   [ 🗑️ Excluir ]           │
-└────────────────────────────────────────────────────────┘
-```
+![Evidências Fotográficas](docs/screenshots/04_evidences.png)
+- Captura e gerenciamento de fotos de evidência salvas em diretório privado seguro.
 
 ### 5. Digital Signature Collection (Coleta de Assinatura Digital)
-Capture biometric signature with full signer metadata (Inspector, Tenant, Owner).
-```
-┌────────────────────────────────────────────────────────┐
-│  ← Coleta de Assinatura Digital                        │
-├────────────────────────────────────────────────────────┤
-│  Nome Completo: [ João da Silva                      ] │
-│  Papel:         [ Inquilino / Vistoriado            ] │
-│  Documento:     [ CPF 123.456.789-00                ] │
-├────────────────────────────────────────────────────────┤
-│  Painel de Assinatura (Desenho a mão livre):           │
-│  ┌──────────────────────────────────────────────────┐  │
-│  │  ~~~~~~~~~~ João da Silva ~~~~~~~~~~             │  │
-│  └──────────────────────────────────────────────────┘  │
-│  [ 🔄 Limpar ]          [ 💾 Confirmar e Salvar ]      │
-└────────────────────────────────────────────────────────┘
-```
+![Coleta de Assinatura Digital](docs/screenshots/05_signature.png)
+- Coleta de assinatura biometrica digital a mão livre com registro de metadados do signatário (Nome, Papel, CPF/Documento).
 
 ### 6. Sync Center (Central de Sincronização)
-Monitor pending network upload operations, idempotency keys, and background sync worker status.
-```
-┌────────────────────────────────────────────────────────┐
-│  ← Central de Sincronização                            │
-├────────────────────────────────────────────────────────┤
-│  Fila de Transmissão Pendente: 2 operações              │
-├────────────────────────────────────────────────────────┤
-│  🔄 Op #1: UPLOAD Vistoria Apto 101                    │
-│     Chave Idempotente: 8f92a1bc-3d4e-4f12...           │
-│     Status: PENDENTE | Retentativas: 0                 │
-│                                                        │
-│  🔄 Op #2: UPLOAD Foto Evidência Cozinha               │
-│     Chave Idempotente: 1a2b3c4d-5e6f-7a8b...           │
-│     Status: PENDENTE | Retentativas: 0                 │
-├────────────────────────────────────────────────────────┤
-│  [ 🚀 Sincronizar Agora (WorkManager) ]                │
-└────────────────────────────────────────────────────────┘
-```
-
-### 7. Photo Annotation & Drawing (Anotações em Fotos)
-Draw markup arrows, highlight circles, and add text annotations directly on captured photos.
-```
-┌────────────────────────────────────────────────────────┐
-│  ← Anotações na Evidência                              │
-├────────────────────────────────────────────────────────┤
-│  ┌──────────────────────────────────────────────────┐  │
-│  │  🔴 [ Círculo: Infiltração ]                     │  │
-│  │  ➡️ [ Seta: Trinca no Azulejo ]                  │  │
-│  └──────────────────────────────────────────────────┘  │
-│  [ 🔴 Vermelho ]  [ 🟡 Amarelo ]  [ 🔵 Azul ]            │
-│  [ 💾 Salvar Imagem Anotada ]                          │
-└────────────────────────────────────────────────────────┘
-```
-
-### 8. Utility Meter Readings (Leitura de Medidores)
-Compare water, gas, and electricity consumption meters between Entry and Exit inspections.
-```
-┌────────────────────────────────────────────────────────┐
-│  ← Leitura de Medidores (Água / Luz / Gás)             │
-├────────────────────────────────────────────────────────┤
-│  Tipo de Medidor: [ Medidor de Energia Elétrica (Luz) ]│
-│  Leitura Atual (kWh):  [ 12450.80 ]                    │
-│  Foto do Leitor:       [ 📷 Selecionada ]               │
-├────────────────────────────────────────────────────────┤
-│  [ 💾 Salvar Leitura do Medidor ]                       │
-└────────────────────────────────────────────────────────┘
-```
-
-### 9. Incidents & Damage Tracking (Ocorrências e Avarias)
-Track severe damages, repair cost estimations, and maintenance notes.
-```
-┌────────────────────────────────────────────────────────┐
-│  ← Ocorrências e Avarias                               │
-├────────────────────────────────────────────────────────┤
-│  ⚠️ Infiltração Teto Banheiro                          │
-│     Cômodo: Banheiro | Severidade: [ GRAVE 🔴 ]        │
-│     Custo Estimado: R$ 450,00                          │
-│     Descrição: Vazamento vindo do apartamento superior │
-└────────────────────────────────────────────────────────┘
-```
-
-### 10. Asset Scanner (QR Code / NFC / Barcode)
-Scan equipment barcodes, NFC tags, and QR codes to track appliances and serial numbers.
-```
-┌────────────────────────────────────────────────────────┐
-│  ← Identificação de Ativos (QR/NFC)                    │
-├────────────────────────────────────────────────────────┤
-│  Código / Tag: [ QR-AC-101                         ]   │
-│  [ 🔍 Buscar Histórico do Ativo ]                      │
-├────────────────────────────────────────────────────────┤
-│  Ativo Encontrado: Ar Condicionado Inverter 12000 BTUs │
-│  Código: QR-AC-101 (QR_CODE)                           │
-│  Número de Série: SN-99821-AC                          │
-└────────────────────────────────────────────────────────┘
-```
-
-### 11. Side-by-Side Photo Comparator (Comparativo de Fotos Lado a Lado)
-Compare Entry vs Exit inspection photos side-by-side for exact damage attribution.
-```
-┌────────────────────────────────────────────────────────┐
-│  ← Comparativo Lado a Lado (Fotos)                     │
-├────────────────────────────────────────────────────────┤
-│  Sala de Estar — Pintura da Parede Principal           │
-│  ┌────────────────────────┬─────────────────────────┐  │
-│  │  ENTRADA:              │  SAÍDA:                 │  │
-│  │  📷 Parede Limpa       │  📷 Manchada / Riscada  │  │
-│  └────────────────────────┴─────────────────────────┘  │
-└────────────────────────────────────────────────────────┘
-```
+![Central de Sincronização](docs/screenshots/06_sync_center.png)
+- Monitoramento em tempo real da fila de transmissão persistida no Room com chaves de idempotência UUID e controle do WorkManager.
 
 ---
 
 ## 🌐 Localization (Idiomas Suportados)
 
-FieldKit supports multi-language internationalization out of the box:
+FieldKit possui suporte nativo à internacionalização:
 - 🇺🇸 **English (Default)** (`res/values/strings.xml`)
 - 🇧🇷 **Portuguese - Brazil** (`res/values-pt-rBR/strings.xml`)
 
-Language selection updates dynamically according to the user's Android system locale settings.
+A seleção de idiomas é atualizada dinamicamente de acordo com a preferência do dispositivo Android.
 
 ---
 
@@ -334,19 +176,3 @@ To execute all local unit tests across repositories, ViewModels, DAOs, and mappe
 ```bash
 ./gradlew app:testDebugUnitTest
 ```
-
----
-
-## 📋 Features Overview
-
-1. **Inspection Management:** View daily/weekly inspections, filter by status (`PENDING`, `IN_PROGRESS`, `COMPLETED`, `CANCELLED`), and search by client, address, or title.
-2. **Offline Checklist:** Complete room-by-room inspection sections with conditional validation (mandatory photo and issue description for damaged items).
-3. **Draft Autosave:** Automatic reactivity updates Room persistence upon every user interaction.
-4. **Photo Evidence Gallery:** Manage captured photo evidences categorized per room or item.
-5. **Digital Signature:** Collect digital signatures with signer metadata (Name, Role, Document).
-6. **Native PDF Report Generation:** Generate printable A4 PDF inspection reports offline in Airplane Mode.
-7. **Sync Center:** View pending transmission queues and trigger background synchronization.
-8. **Photo Annotations:** Draw annotations directly on captured photos.
-9. **Utility Meter Readings:** Record and compare gas, water, and electricity consumption.
-10. **Asset Identification:** Scan QR Code, NFC tags, and barcodes for asset verification.
-11. **Comparative PDF Reports:** Generate side-by-side Entry vs Exit PDF reports.
