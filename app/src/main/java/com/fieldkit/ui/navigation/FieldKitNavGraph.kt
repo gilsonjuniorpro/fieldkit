@@ -18,6 +18,8 @@ import com.fieldkit.ui.inspection.detail.InspectionDetailScreen
 import com.fieldkit.ui.inspection.detail.InspectionDetailViewModel
 import com.fieldkit.ui.inspection.list.InspectionListScreen
 import com.fieldkit.ui.inspection.list.InspectionListViewModel
+import com.fieldkit.ui.meter.MeterReadingScreen
+import com.fieldkit.ui.meter.MeterReadingViewModel
 import com.fieldkit.ui.signature.SignatureScreen
 import com.fieldkit.ui.signature.SignatureViewModel
 import com.fieldkit.ui.sync.SyncCenterScreen
@@ -132,6 +134,21 @@ fun FieldKitNavGraph(
         ) {
             val viewModel: PhotoAnnotationViewModel = hiltViewModel()
             PhotoAnnotationScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(
+            route = Screen.MeterReading.route,
+            arguments = listOf(
+                navArgument("inspectionId") { type = NavType.StringType }
+            )
+        ) {
+            val viewModel: MeterReadingViewModel = hiltViewModel()
+            MeterReadingScreen(
                 viewModel = viewModel,
                 onBackClick = {
                     navController.popBackStack()

@@ -18,4 +18,7 @@ sealed class Screen(val route: String) {
     object PhotoAnnotation : Screen("annotation/{evidenceId}") {
         fun createRoute(evidenceId: String) = "annotation/$evidenceId"
     }
+    object MeterReading : Screen("meter_reading/{inspectionId}") {
+        fun createRoute(inspectionId: String) = "meter_reading/$inspectionId"
+    }
 }
