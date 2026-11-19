@@ -1,0 +1,9 @@
+# Keep Room Entities and DAOs
+-keep class com.fieldkit.data.local.entity.** { *; }
+-keep interface com.fieldkit.data.local.dao.** { *; }
+
+# Keep Domain Models
+-keep class com.fieldkit.domain.model.** { *; }
+
+# Keep DTOs
+-keep class com.fieldkit.data.remote.dto.** { *; }
