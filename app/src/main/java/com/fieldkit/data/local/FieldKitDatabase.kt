@@ -6,6 +6,7 @@ import androidx.room.TypeConverters
 import com.fieldkit.data.local.dao.ChecklistDao
 import com.fieldkit.data.local.dao.EvidenceDao
 import com.fieldkit.data.local.dao.InspectionDao
+import com.fieldkit.data.local.dao.MeterReadingDao
 import com.fieldkit.data.local.dao.PhotoAnnotationDao
 import com.fieldkit.data.local.dao.SignatureDao
 import com.fieldkit.data.local.dao.SyncOperationDao
@@ -13,6 +14,7 @@ import com.fieldkit.data.local.entity.ChecklistItemEntity
 import com.fieldkit.data.local.entity.EvidenceEntity
 import com.fieldkit.data.local.entity.InspectionEntity
 import com.fieldkit.data.local.entity.InspectionSectionEntity
+import com.fieldkit.data.local.entity.MeterReadingEntity
 import com.fieldkit.data.local.entity.PhotoAnnotationEntity
 import com.fieldkit.data.local.entity.SignatureEntity
 import com.fieldkit.data.local.entity.SyncOperationEntity
@@ -25,9 +27,10 @@ import com.fieldkit.data.local.entity.SyncOperationEntity
         EvidenceEntity::class,
         SignatureEntity::class,
         SyncOperationEntity::class,
-        PhotoAnnotationEntity::class
+        PhotoAnnotationEntity::class,
+        MeterReadingEntity::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -38,4 +41,5 @@ abstract class FieldKitDatabase : RoomDatabase() {
     abstract fun signatureDao(): SignatureDao
     abstract fun syncOperationDao(): SyncOperationDao
     abstract fun photoAnnotationDao(): PhotoAnnotationDao
+    abstract fun meterReadingDao(): MeterReadingDao
 }
