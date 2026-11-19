@@ -14,6 +14,8 @@ import com.fieldkit.ui.checklist.ChecklistScreen
 import com.fieldkit.ui.checklist.ChecklistViewModel
 import com.fieldkit.ui.evidence.EvidenceListScreen
 import com.fieldkit.ui.evidence.EvidenceListViewModel
+import com.fieldkit.ui.incident.IncidentListScreen
+import com.fieldkit.ui.incident.IncidentListViewModel
 import com.fieldkit.ui.inspection.detail.InspectionDetailScreen
 import com.fieldkit.ui.inspection.detail.InspectionDetailViewModel
 import com.fieldkit.ui.inspection.list.InspectionListScreen
@@ -149,6 +151,21 @@ fun FieldKitNavGraph(
         ) {
             val viewModel: MeterReadingViewModel = hiltViewModel()
             MeterReadingScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(
+            route = Screen.IncidentList.route,
+            arguments = listOf(
+                navArgument("inspectionId") { type = NavType.StringType }
+            )
+        ) {
+            val viewModel: IncidentListViewModel = hiltViewModel()
+            IncidentListScreen(
                 viewModel = viewModel,
                 onBackClick = {
                     navController.popBackStack()
