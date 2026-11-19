@@ -10,6 +10,8 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.fieldkit.ui.annotation.PhotoAnnotationScreen
 import com.fieldkit.ui.annotation.PhotoAnnotationViewModel
+import com.fieldkit.ui.asset.AssetScannerScreen
+import com.fieldkit.ui.asset.AssetScannerViewModel
 import com.fieldkit.ui.checklist.ChecklistScreen
 import com.fieldkit.ui.checklist.ChecklistViewModel
 import com.fieldkit.ui.evidence.EvidenceListScreen
@@ -166,6 +168,16 @@ fun FieldKitNavGraph(
         ) {
             val viewModel: IncidentListViewModel = hiltViewModel()
             IncidentListScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(Screen.AssetScanner.route) {
+            val viewModel: AssetScannerViewModel = hiltViewModel()
+            AssetScannerScreen(
                 viewModel = viewModel,
                 onBackClick = {
                     navController.popBackStack()
