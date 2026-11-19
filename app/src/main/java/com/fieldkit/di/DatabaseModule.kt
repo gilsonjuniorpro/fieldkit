@@ -6,6 +6,7 @@ import com.fieldkit.data.local.FieldKitDatabase
 import com.fieldkit.data.local.dao.ChecklistDao
 import com.fieldkit.data.local.dao.EvidenceDao
 import com.fieldkit.data.local.dao.InspectionDao
+import com.fieldkit.data.local.dao.PhotoAnnotationDao
 import com.fieldkit.data.local.dao.SignatureDao
 import com.fieldkit.data.local.dao.SyncOperationDao
 import dagger.Module
@@ -54,5 +55,10 @@ object DatabaseModule {
     @Provides
     fun provideSyncOperationDao(database: FieldKitDatabase): SyncOperationDao {
         return database.syncOperationDao()
+    }
+
+    @Provides
+    fun providePhotoAnnotationDao(database: FieldKitDatabase): PhotoAnnotationDao {
+        return database.photoAnnotationDao()
     }
 }

@@ -3,11 +3,13 @@ package com.fieldkit.di
 import com.fieldkit.data.repository.ChecklistRepositoryImpl
 import com.fieldkit.data.repository.EvidenceRepositoryImpl
 import com.fieldkit.data.repository.InspectionRepositoryImpl
+import com.fieldkit.data.repository.PhotoAnnotationRepositoryImpl
 import com.fieldkit.data.repository.SignatureRepositoryImpl
 import com.fieldkit.data.repository.SyncRepositoryImpl
 import com.fieldkit.domain.repository.ChecklistRepository
 import com.fieldkit.domain.repository.EvidenceRepository
 import com.fieldkit.domain.repository.InspectionRepository
+import com.fieldkit.domain.repository.PhotoAnnotationRepository
 import com.fieldkit.domain.repository.SignatureRepository
 import com.fieldkit.domain.repository.SyncRepository
 import dagger.Binds
@@ -49,4 +51,10 @@ abstract class RepositoryModule {
     abstract fun bindSyncRepository(
         impl: SyncRepositoryImpl
     ): SyncRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPhotoAnnotationRepository(
+        impl: PhotoAnnotationRepositoryImpl
+    ): PhotoAnnotationRepository
 }
