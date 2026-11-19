@@ -24,4 +24,5 @@ sealed class Screen(val route: String) {
     object IncidentList : Screen("incidents/{inspectionId}") {
         fun createRoute(inspectionId: String) = "incidents/$inspectionId"
     }
+    object AssetScanner : Screen("asset_scanner")
 }
