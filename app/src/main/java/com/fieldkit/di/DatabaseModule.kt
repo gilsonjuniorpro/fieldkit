@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.fieldkit.data.local.FieldKitDatabase
 import com.fieldkit.data.local.dao.ChecklistDao
 import com.fieldkit.data.local.dao.EvidenceDao
+import com.fieldkit.data.local.dao.IncidentDao
 import com.fieldkit.data.local.dao.InspectionDao
 import com.fieldkit.data.local.dao.MeterReadingDao
 import com.fieldkit.data.local.dao.PhotoAnnotationDao
@@ -66,5 +67,10 @@ object DatabaseModule {
     @Provides
     fun provideMeterReadingDao(database: FieldKitDatabase): MeterReadingDao {
         return database.meterReadingDao()
+    }
+
+    @Provides
+    fun provideIncidentDao(database: FieldKitDatabase): IncidentDao {
+        return database.incidentDao()
     }
 }

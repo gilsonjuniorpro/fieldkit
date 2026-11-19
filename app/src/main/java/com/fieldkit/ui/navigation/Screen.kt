@@ -21,4 +21,7 @@ sealed class Screen(val route: String) {
     object MeterReading : Screen("meter_reading/{inspectionId}") {
         fun createRoute(inspectionId: String) = "meter_reading/$inspectionId"
     }
+    object IncidentList : Screen("incidents/{inspectionId}") {
+        fun createRoute(inspectionId: String) = "incidents/$inspectionId"
+    }
 }
