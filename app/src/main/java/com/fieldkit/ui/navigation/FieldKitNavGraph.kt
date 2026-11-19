@@ -8,6 +8,8 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.fieldkit.ui.annotation.PhotoAnnotationScreen
+import com.fieldkit.ui.annotation.PhotoAnnotationViewModel
 import com.fieldkit.ui.checklist.ChecklistScreen
 import com.fieldkit.ui.checklist.ChecklistViewModel
 import com.fieldkit.ui.evidence.EvidenceListScreen
@@ -115,6 +117,21 @@ fun FieldKitNavGraph(
         composable(Screen.SyncCenter.route) {
             val viewModel: SyncCenterViewModel = hiltViewModel()
             SyncCenterScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(
+            route = Screen.PhotoAnnotation.route,
+            arguments = listOf(
+                navArgument("evidenceId") { type = NavType.StringType }
+            )
+        ) {
+            val viewModel: PhotoAnnotationViewModel = hiltViewModel()
+            PhotoAnnotationScreen(
                 viewModel = viewModel,
                 onBackClick = {
                     navController.popBackStack()
