@@ -1,6 +1,7 @@
 package com.fieldkit.di
 
 import com.fieldkit.data.repository.AssetRepositoryImpl
+import com.fieldkit.data.repository.AuditRepositoryImpl
 import com.fieldkit.data.repository.AuthRepositoryImpl
 import com.fieldkit.data.repository.ChecklistRepositoryImpl
 import com.fieldkit.data.repository.EvidenceRepositoryImpl
@@ -15,6 +16,7 @@ import com.fieldkit.data.repository.SyncPreferencesRepositoryImpl
 import com.fieldkit.data.repository.SyncRepositoryImpl
 import com.fieldkit.data.repository.VoiceNoteRepositoryImpl
 import com.fieldkit.domain.repository.AssetRepository
+import com.fieldkit.domain.repository.AuditRepository
 import com.fieldkit.domain.repository.AuthRepository
 import com.fieldkit.domain.repository.ChecklistRepository
 import com.fieldkit.domain.repository.EvidenceRepository
@@ -121,4 +123,10 @@ abstract class RepositoryModule {
     abstract fun bindAuthRepository(
         impl: AuthRepositoryImpl
     ): AuthRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAuditRepository(
+        impl: AuditRepositoryImpl
+    ): AuditRepository
 }
