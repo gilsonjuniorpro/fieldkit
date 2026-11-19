@@ -10,6 +10,7 @@ import com.fieldkit.data.local.dao.InspectionDao
 import com.fieldkit.data.local.dao.MeterReadingDao
 import com.fieldkit.data.local.dao.PhotoAnnotationDao
 import com.fieldkit.data.local.dao.ReinspectionDao
+import com.fieldkit.data.local.dao.ReportRevisionDao
 import com.fieldkit.data.local.dao.SignatureDao
 import com.fieldkit.data.local.dao.SyncOperationDao
 import com.fieldkit.data.local.dao.VoiceNoteDao
@@ -84,5 +85,10 @@ object DatabaseModule {
     @Provides
     fun provideReinspectionDao(database: FieldKitDatabase): ReinspectionDao {
         return database.reinspectionDao()
+    }
+
+    @Provides
+    fun provideReportRevisionDao(database: FieldKitDatabase): ReportRevisionDao {
+        return database.reportRevisionDao()
     }
 }
