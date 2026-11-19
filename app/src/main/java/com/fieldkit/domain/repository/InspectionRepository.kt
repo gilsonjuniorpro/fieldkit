@@ -9,5 +9,6 @@ interface InspectionRepository {
     suspend fun insertInspection(inspection: Inspection)
     suspend fun updateInspection(inspection: Inspection)
     suspend fun deleteInspection(id: String)
+    suspend fun createExitInspection(entryInspectionId: String): Inspection?
     suspend fun seedInitialData()
 }

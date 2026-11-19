@@ -9,7 +9,9 @@ import com.fieldkit.domain.model.InspectionStatus
 import com.fieldkit.domain.model.InspectionType
 import com.fieldkit.domain.repository.InspectionRepository
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.util.UUID
 import javax.inject.Inject
 import javax.inject.Singleton
 
@@ -38,6 +40,25 @@ class InspectionRepositoryImpl @Inject constructor(
 
     override suspend fun deleteInspection(id: String) {
         inspectionDao.deleteInspection(id)
+    }
+
+    override suspend fun createExitInspection(entryInspectionId: String): Inspection? {
+        val entry = getInspectionById(entryInspectionId).first() ?: return null
+        val exitInspection = Inspection(
+            id = "insp-exit-${UUID.randomUUID().toString().take(6)}",
+            title = "Vistoria de Saída - ${entry.title.removePrefix("Vistoria de Entrada - ")}",
+            address = entry.address,
+            clientName = entry.clientName,
+            type = InspectionType.SAIDA,
+            status = InspectionStatus.PENDENTE,
+            scheduledDate = "30/03/2026",
+            templateVersion = entry.templateVersion,
+            parentInspectionId = entry.id,
+            rooms = entry.rooms.map { it.copy(completedItems = 0, hasIssues = false) },
+            notes = "Criada a partir da vistoria de entrada original (${entry.id})."
+        )
+        insertInspection(exitInspection)
+        return exitInspection
     }
 
     override suspend fun seedInitialData() {
@@ -75,21 +96,6 @@ class InspectionRepositoryImpl @Inject constructor(
                         InspectionRoom(id = "r7", name = "Suíte Master", totalItems = 7, completedItems = 0, hasIssues = false)
                     ),
                     notes = "Comparação obrigatória com a vistoria de entrada de 2024."
-                ),
-                Inspection(
-                    id = "insp-003",
-                    title = "Vistoria de Entrada - Studio 42",
-                    address = "Rua Augusta, 500 - Ap 42, São Paulo - SP",
-                    clientName = "Lucas Mendes",
-                    type = InspectionType.ENTRADA,
-                    status = InspectionStatus.CONCLUIDA,
-                    scheduledDate = "20/02/2026",
-                    templateVersion = 1,
-                    rooms = listOf(
-                        InspectionRoom(id = "r8", name = "Ambiente Integrado", totalItems = 10, completedItems = 10, hasIssues = false),
-                        InspectionRoom(id = "r9", name = "Banheiro", totalItems = 5, completedItems = 5, hasIssues = false)
-                    ),
-                    notes = "Vistoria concluída com PDF assinado pelo cliente."
                 )
             )
             inspectionDao.insertInspections(initialInspections.map { it.toEntity() })
