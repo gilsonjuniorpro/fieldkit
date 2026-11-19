@@ -9,6 +9,7 @@ import com.fieldkit.data.repository.MeterReadingRepositoryImpl
 import com.fieldkit.data.repository.PhotoAnnotationRepositoryImpl
 import com.fieldkit.data.repository.ReinspectionRepositoryImpl
 import com.fieldkit.data.repository.SignatureRepositoryImpl
+import com.fieldkit.data.repository.SyncPreferencesRepositoryImpl
 import com.fieldkit.data.repository.SyncRepositoryImpl
 import com.fieldkit.data.repository.VoiceNoteRepositoryImpl
 import com.fieldkit.domain.repository.AssetRepository
@@ -20,6 +21,7 @@ import com.fieldkit.domain.repository.MeterReadingRepository
 import com.fieldkit.domain.repository.PhotoAnnotationRepository
 import com.fieldkit.domain.repository.ReinspectionRepository
 import com.fieldkit.domain.repository.SignatureRepository
+import com.fieldkit.domain.repository.SyncPreferencesRepository
 import com.fieldkit.domain.repository.SyncRepository
 import com.fieldkit.domain.repository.VoiceNoteRepository
 import dagger.Binds
@@ -97,4 +99,10 @@ abstract class RepositoryModule {
     abstract fun bindReinspectionRepository(
         impl: ReinspectionRepositoryImpl
     ): ReinspectionRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSyncPreferencesRepository(
+        impl: SyncPreferencesRepositoryImpl
+    ): SyncPreferencesRepository
 }
