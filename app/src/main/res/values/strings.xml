@@ -1,3 +1,61 @@
 <resources>
     <string name="app_name">FieldKit</string>
+    <string name="app_title">FieldKit — Field Inspections</string>
+
+    <!-- Inspection List Screen -->
+    <string name="search_placeholder">Search inspection by title, client or address...</string>
+    <string name="filter_all">All</string>
+    <string name="filter_pending">Pending</string>
+    <string name="filter_in_progress">In Progress</string>
+    <string name="filter_completed">Completed</string>
+    <string name="filter_cancelled">Cancelled</string>
+    <string name="no_inspections_found">No inspections found.</string>
+
+    <!-- Inspection Detail Screen -->
+    <string name="inspection_details">Inspection Details</string>
+    <string name="type_label">Type</string>
+    <string name="address_label">Address</string>
+    <string name="client_label">Client</string>
+    <string name="scheduled_date_label">Scheduled Date</string>
+    <string name="fill_checklist_button">Fill Checklist</string>
+    <string name="view_photos_button">View Photo Evidences</string>
+    <string name="collect_signature_button">Collect Digital Signature</string>
+    <string name="generate_pdf_button">Generate Offline PDF Report</string>
+    <string name="rooms_header">Inspection Rooms</string>
+
+    <!-- Checklist Screen -->
+    <string name="checklist_title">Inspection Checklist</string>
+    <string name="draft_saved">Saved</string>
+    <string name="issue_switch_label">Has damage/issue?</string>
+    <string name="issue_description_placeholder">Detailed description of the issue</string>
+
+    <!-- Evidences Screen -->
+    <string name="evidences_title">Photo Evidences</string>
+    <string name="add_photo_button">Add Captured Photo</string>
+    <string name="no_evidences_found">No photo evidences recorded yet.</string>
+
+    <!-- Signature Screen -->
+    <string name="signature_title">Digital Signature Collection</string>
+    <string name="signer_name_label">Full Name</string>
+    <string name="signer_role_label">Role (e.g. Inspector, Tenant, Owner)</string>
+    <string name="signer_doc_label">CPF / Document ID</string>
+    <string name="confirm_signature_button">Confirm and Save Signature</string>
+
+    <!-- Sync Center Screen -->
+    <string name="sync_center_title">Sync Center</string>
+    <string name="pending_ops_label">Pending Transmission Queue</string>
+    <string name="sync_now_button">Sync Now</string>
+    <string name="all_synced_message">All records are fully synced with the server!</string>
+
+    <!-- Meter Readings -->
+    <string name="meter_readings_title">Meter Readings (Water/Light/Gas)</string>
+    <string name="save_meter_button">Save Meter Reading</string>
+
+    <!-- Incidents -->
+    <string name="incidents_title">Incidents &amp; Damages</string>
+    <string name="register_incident_button">Register Incident</string>
+
+    <!-- Asset Scanner -->
+    <string name="asset_scanner_title">Asset Identification (QR/NFC)</string>
+    <string name="search_asset_button">Search Asset History</string>
 </resources>

@@ -1,0 +1,61 @@
+<resources>
+    <string name="app_name">FieldKit</string>
+    <string name="app_title">FieldKit — Vistorias de Campo</string>
+
+    <!-- Inspection List Screen -->
+    <string name="search_placeholder">Buscar vistoria por título, cliente ou endereço...</string>
+    <string name="filter_all">Todas</string>
+    <string name="filter_pending">Pendente</string>
+    <string name="filter_in_progress">Em Andamento</string>
+    <string name="filter_completed">Concluída</string>
+    <string name="filter_cancelled">Cancelada</string>
+    <string name="no_inspections_found">Nenhuma vistoria encontrada.</string>
+
+    <!-- Inspection Detail Screen -->
+    <string name="inspection_details">Detalhes da Vistoria</string>
+    <string name="type_label">Tipo</string>
+    <string name="address_label">Endereço</string>
+    <string name="client_label">Cliente</string>
+    <string name="scheduled_date_label">Data Agendada</string>
+    <string name="fill_checklist_button">Preencher Checklist</string>
+    <string name="view_photos_button">Ver Evidências Fotográficas</string>
+    <string name="collect_signature_button">Coletar Assinatura Digital</string>
+    <string name="generate_pdf_button">Gerar Relatório PDF Offline</string>
+    <string name="rooms_header">Cômodos da Vistoria</string>
+
+    <!-- Checklist Screen -->
+    <string name="checklist_title">Checklist da Vistoria</string>
+    <string name="draft_saved">Salvo</string>
+    <string name="issue_switch_label">Apresenta dano/ocorrência?</string>
+    <string name="issue_description_placeholder">Descrição detalhada da ocorrência</string>
+
+    <!-- Evidences Screen -->
+    <string name="evidences_title">Evidências Fotográficas</string>
+    <string name="add_photo_button">Adicionar Foto Capturada</string>
+    <string name="no_evidences_found">Nenhuma evidência registrada ainda.</string>
+
+    <!-- Signature Screen -->
+    <string name="signature_title">Coleta de Assinatura Digital</string>
+    <string name="signer_name_label">Nome Completo</string>
+    <string name="signer_role_label">Papel (ex: Vistoriador, Inquilino, Proprietário)</string>
+    <string name="signer_doc_label">CPF / Documento</string>
+    <string name="confirm_signature_button">Confirmar e Salvar Assinatura</string>
+
+    <!-- Sync Center Screen -->
+    <string name="sync_center_title">Central de Sincronização</string>
+    <string name="pending_ops_label">Fila de Transmissão Pendente</string>
+    <string name="sync_now_button">Sincronizar Agora</string>
+    <string name="all_synced_message">Tudo sincronizado com o servidor!</string>
+
+    <!-- Meter Readings -->
+    <string name="meter_readings_title">Leitura de Medidores (Água/Luz/Gás)</string>
+    <string name="save_meter_button">Salvar Leitura do Medidor</string>
+
+    <!-- Incidents -->
+    <string name="incidents_title">Ocorrências e Danos</string>
+    <string name="register_incident_button">Cadastrar Ocorrência</string>
+
+    <!-- Asset Scanner -->
+    <string name="asset_scanner_title">Identificação de Ativos (QR/NFC)</string>
+    <string name="search_asset_button">Buscar Histórico do Ativo</string>
+</resources>
