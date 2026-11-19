@@ -11,6 +11,7 @@ import com.fieldkit.data.local.dao.MeterReadingDao
 import com.fieldkit.data.local.dao.PhotoAnnotationDao
 import com.fieldkit.data.local.dao.SignatureDao
 import com.fieldkit.data.local.dao.SyncOperationDao
+import com.fieldkit.data.local.dao.VoiceNoteDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -72,5 +73,10 @@ object DatabaseModule {
     @Provides
     fun provideIncidentDao(database: FieldKitDatabase): IncidentDao {
         return database.incidentDao()
+    }
+
+    @Provides
+    fun provideVoiceNoteDao(database: FieldKitDatabase): VoiceNoteDao {
+        return database.voiceNoteDao()
     }
 }

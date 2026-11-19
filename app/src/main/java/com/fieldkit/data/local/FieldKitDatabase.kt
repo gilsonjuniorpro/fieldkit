@@ -11,6 +11,7 @@ import com.fieldkit.data.local.dao.MeterReadingDao
 import com.fieldkit.data.local.dao.PhotoAnnotationDao
 import com.fieldkit.data.local.dao.SignatureDao
 import com.fieldkit.data.local.dao.SyncOperationDao
+import com.fieldkit.data.local.dao.VoiceNoteDao
 import com.fieldkit.data.local.entity.ChecklistItemEntity
 import com.fieldkit.data.local.entity.EvidenceEntity
 import com.fieldkit.data.local.entity.IncidentEntity
@@ -20,6 +21,7 @@ import com.fieldkit.data.local.entity.MeterReadingEntity
 import com.fieldkit.data.local.entity.PhotoAnnotationEntity
 import com.fieldkit.data.local.entity.SignatureEntity
 import com.fieldkit.data.local.entity.SyncOperationEntity
+import com.fieldkit.data.local.entity.VoiceNoteEntity
 
 @Database(
     entities = [
@@ -31,9 +33,10 @@ import com.fieldkit.data.local.entity.SyncOperationEntity
         SyncOperationEntity::class,
         PhotoAnnotationEntity::class,
         MeterReadingEntity::class,
-        IncidentEntity::class
+        IncidentEntity::class,
+        VoiceNoteEntity::class
     ],
-    version = 8,
+    version = 9,
     exportSchema = false
 )
 @TypeConverters(Converters::class)
@@ -46,4 +49,5 @@ abstract class FieldKitDatabase : RoomDatabase() {
     abstract fun photoAnnotationDao(): PhotoAnnotationDao
     abstract fun meterReadingDao(): MeterReadingDao
     abstract fun incidentDao(): IncidentDao
+    abstract fun voiceNoteDao(): VoiceNoteDao
 }
