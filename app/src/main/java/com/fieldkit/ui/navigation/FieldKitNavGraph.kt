@@ -14,6 +14,8 @@ import com.fieldkit.ui.asset.AssetScannerScreen
 import com.fieldkit.ui.asset.AssetScannerViewModel
 import com.fieldkit.ui.checklist.ChecklistScreen
 import com.fieldkit.ui.checklist.ChecklistViewModel
+import com.fieldkit.ui.comparator.SideBySidePhotoScreen
+import com.fieldkit.ui.comparator.SideBySidePhotoViewModel
 import com.fieldkit.ui.evidence.EvidenceListScreen
 import com.fieldkit.ui.evidence.EvidenceListViewModel
 import com.fieldkit.ui.incident.IncidentListScreen
@@ -178,6 +180,16 @@ fun FieldKitNavGraph(
         composable(Screen.AssetScanner.route) {
             val viewModel: AssetScannerViewModel = hiltViewModel()
             AssetScannerScreen(
+                viewModel = viewModel,
+                onBackClick = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable(Screen.SideBySidePhoto.route) {
+            val viewModel: SideBySidePhotoViewModel = hiltViewModel()
+            SideBySidePhotoScreen(
                 viewModel = viewModel,
                 onBackClick = {
                     navController.popBackStack()
