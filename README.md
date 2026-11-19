@@ -6,37 +6,25 @@ When connectivity is restored, FieldKit automatically queues pending inspection 
 
 ---
 
-## 📱 Screenshots & UI Showcase (Capturas do Pixel 10 Pro)
+## 📱 Screenshots & UI Showcase (Telas do Aplicativo)
 
-Capturas reais geradas diretamente do aplicativo em execução no dispositivo **Pixel 10 Pro**:
+Capturas de tela reais geradas diretamente do aplicativo em execução no dispositivo **Pixel 10 Pro**, organizadas por funcionalidade:
 
-### 1. Inspection List Screen (Lista de Vistorias)
-![Lista de Vistorias](docs/screenshots/01_inspection_list.png)
-- Busca reativa em tempo real por título, cliente ou endereço.
-- Filtros rápidos por estado de progresso (`Todas`, `Pendente`, `Em Andamento`, `Concluída`).
+### 🏢 Feature 1: Gestão e Detalhes da Vistoria (Inspection Management & Dashboard)
 
-### 2. Inspection Detail Screen (Detalhes da Vistoria)
-![Detalhes da Vistoria](docs/screenshots/02_inspection_detail.png)
-- Visão geral dos dados do imóvel, cliente e tipo de vistoria (Entrada/Saída).
-- Atalhos diretos para preenchimento de checklist, galeria de fotos, assinatura digital e exportação em PDF.
-- Progresso individual por cômodo com indicador de ocorrências.
+| Lista de Vistorias | Detalhes da Vistoria | Central de Sincronização |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/01_inspection_list.png" width="280"/> | <img src="docs/screenshots/02_inspection_detail.png" width="280"/> | <img src="docs/screenshots/06_sync_center.png" width="280"/> |
+| **Tela 1:** Lista de Vistorias, busca em tempo real e filtros de status | **Tela 2:** Detalhes da Vistoria, dados do imóvel e cômodos | **Tela 6:** Central de Sincronização e fila de transmissão |
 
-### 3. Room Checklist Screen (Checklist por Cômodo)
-![Checklist da Vistoria](docs/screenshots/03_checklist.png)
-- Preenchimento reativo de itens com persistência automática de rascunhos em segundo plano (`Salvo`).
-- Regras de validação condicional com chaveamento de avarias/danos.
+---
 
-### 4. Photo Evidence Gallery (Galeria de Evidências Fotográficas)
-![Evidências Fotográficas](docs/screenshots/04_evidences.png)
-- Captura e gerenciamento de fotos de evidência salvas em diretório privado seguro.
+### 📝 Feature 2: Preenchimento, Evidências e Assinatura Digital (Checklist, Media & Signatures)
 
-### 5. Digital Signature Collection (Coleta de Assinatura Digital)
-![Coleta de Assinatura Digital](docs/screenshots/05_signature.png)
-- Coleta de assinatura biometrica digital a mão livre com registro de metadados do signatário (Nome, Papel, CPF/Documento).
-
-### 6. Sync Center (Central de Sincronização)
-![Central de Sincronização](docs/screenshots/06_sync_center.png)
-- Monitoramento em tempo real da fila de transmissão persistida no Room com chaves de idempotência UUID e controle do WorkManager.
+| Checklist por Cômodo | Galeria de Evidências | Assinatura Digital |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/03_checklist.png" width="280"/> | <img src="docs/screenshots/04_evidences.png" width="280"/> | <img src="docs/screenshots/05_signature.png" width="280"/> |
+| **Tela 3:** Preenchimento de Checklist com autossalvamento | **Tela 4:** Galeria e registro de evidências fotográficas | **Tela 5:** Coleta de Assinatura Biometrica Digital |
 
 ---
 
